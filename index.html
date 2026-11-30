@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f8c7d8">
+  <title>Happy Birthday, Santosh!</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <main class="phone" aria-label="Birthday surprise website">
+    <div class="screen">
+      <div class="top-controls">
+        <button class="round-control" id="soundToggle" aria-label="Toggle sound" title="Sound">♫</button>
+        <button class="round-control" id="fullscreenToggle" aria-label="Toggle fullscreen" title="Fullscreen">⛶</button>
+      </div>
+
+      <section class="page active" data-page="0" id="page-qr">
+        <div class="qr-card">
+          <div class="qr-name">Santosh</div>
+          <div class="heart-wrap"><div class="heart"></div><canvas id="qrCanvas" width="180" height="180" aria-label="Decorative QR pattern"></canvas></div>
+          <button class="text-link" data-next>Tap to open</button>
+        </div>
+        <p class="tiny-note">A little birthday surprise is waiting…</p>
+      </section>
+
+      <section class="page confetti-page" data-page="1" id="page-passcode">
+        <div class="lock-art">🔐</div>
+        <p class="eyebrow">ENTER PASSCODE</p>
+        <div class="pass-dots" id="passDots"><i></i><i></i><i></i><i></i></div>
+        <p class="micro">Something special is waiting for you</p>
+        <div class="keypad" id="keypad">
+          <button>1</button><button>2</button><button>3</button>
+          <button>4</button><button>5</button><button>6</button>
+          <button>7</button><button>8</button><button>9</button>
+          <span></span><button>0</button><button data-clear>×</button>
+        </div>
+        <p class="error" id="passError" aria-live="polite"></p>
+      </section>
+
+      <section class="page confetti-page" data-page="2">
+        <p class="eyebrow intro-copy">SOMEONE CRAFTED SOMETHING<br>MAGICAL FOR</p>
+        <h1 class="script name">Santosh</h1>
+        <div class="dash-line">— — — — —</div>
+        <p class="eyebrow">IT'S TIME!</p>
+        <div class="timer" id="timer">00 : 00 : 00</div>
+        <p class="timer-label">HRS　　 MIN　　 SEC</p>
+        <button class="outline-btn" data-next>Begin</button>
+        <span class="floating-heart">♥</span>
+      </section>
+
+      <section class="page birthday-page" data-page="3">
+        <h1 class="script">Happy Birthday,<br>Santosh</h1>
+        <div class="bunty-banner">✦　♡　✦　♡　✦</div>
+        <div class="birthday-art"><span>🐻</span><span class="cake">🎂</span><span>🐰</span></div>
+        <p class="micro">Today is all about you!</p>
+        <button class="next-pill" data-next>Continue　›</button>
+      </section>
+
+      <section class="page balloon-page" data-page="4">
+        <h2>Pop all 4 balloons</h2>
+        <div class="balloon-words"><span>You</span><span>are</span></div>
+        <div class="balloons">
+          <button class="balloon pink" aria-label="Pop pink balloon"></button>
+          <button class="balloon mint" aria-label="Pop mint balloon"></button>
+          <button class="balloon lilac" aria-label="Pop lilac balloon"></button>
+          <button class="balloon peach" aria-label="Pop peach balloon"></button>
+        </div>
+        <p class="micro" id="balloonCount">0 / 4 popped</p>
+        <button class="next-pill hidden" id="balloonNext" data-next>Continue　›</button>
+      </section>
+
+      <section class="page candle-page" data-page="5">
+        <h2>Blow the candle</h2>
+        <p class="wish-prompt">Tap the candle<br>to make a wish</p>
+        <button class="cake-scene" id="candleButton" aria-label="Blow out the candle">
+          <span class="flame" id="flame"></span><span class="candle-stick"></span>
+          <span class="cake-top"></span><span class="cake-body"></span><span class="plate"></span>
+        </button>
+        <p class="micro" id="candleHint">Make a wish ✨</p>
+        <button class="next-pill hidden" id="candleNext" data-next>Continue　›</button>
+      </section>
+
+      <section class="page wish-page" data-page="6">
+        <h2>Close your eyes<br>&amp; make a wish</h2>
+        <div class="wish-cake">🎂</div>
+        <p class="micro">May all your wishes come true</p>
+        <button class="next-pill" data-next>Continue　›</button>
+      </section>
+
+      <section class="page bouquet-page" data-page="7">
+        <h2 class="script">Your Rose Bouquet 🌹</h2>
+        <div class="bubble b1">Forever yours<br>💜</div>
+        <div class="bubble b2">You make my<br>world beautiful</div>
+        <div class="bouquet">💐</div>
+        <div class="bubble b3">You are my<br>sunshine ☀️</div>
+        <div class="bubble b4">Happy Birthday,<br>Santosh 💗</div>
+        <div class="tree-hearts">♥　♥　♥</div>
+        <button class="next-pill" data-next>Continue　›</button>
+      </section>
+
+      <section class="page envelope-page" data-page="8">
+        <h2>A Message From My Heart</h2>
+        <button class="envelope" id="envelopeButton" aria-label="Open the envelope">
+          <span class="envelope-flap"></span><span class="envelope-front"></span>
+        </button>
+        <p class="micro">Tap to open</p>
+        <button class="next-pill hidden" id="letterNext" data-next>Read my message　›</button>
+      </section>
+
+      <section class="page letter-page" data-page="9">
+        <h2>A Message From My Heart</h2>
+        <article class="letter">
+          <span class="letter-heart">♥</span>
+          <p class="script">Dear Santosh,</p>
+          <p>Happy Birthday to someone truly special! 🎂</p>
+          <p>You are sweet, kind, and wonderful. I’m so grateful to have you in my life.</p>
+          <p>You bring so much warmth and happiness. May your day be filled with smiles, love, and beautiful memories.</p>
+          <p class="script">With lots of love 💗</p>
+        </article>
+        <button class="next-pill" data-next>One last thing　›</button>
+      </section>
+
+      <section class="page gift-page" data-page="10">
+        <h2 class="script">One Last Thing…</h2>
+        <p class="script">Tap the gift</p>
+        <button class="gift" id="giftButton" aria-label="Open the gift">🎁</button>
+        <p class="micro hidden" id="giftHint">A little more love, just for you!</p>
+        <button class="next-pill hidden" id="giftNext" data-next>Open surprise　›</button>
+      </section>
+
+      <section class="page final-page" data-page="11">
+        <div class="final-card">
+          <span class="final-heart">♥</span>
+          <div class="final-characters">🐰　🐻</div>
+          <div class="final-cake">🎂</div>
+        </div>
+        <h2 class="script">Lots of love for you 💗</h2>
+        <p class="script">Once again, Happy Birthday Santosh!</p>
+        <button class="outline-btn" id="restartButton">Replay from beginning</button>
+      </section>
+
+      <button class="play-control" id="playToggle" aria-label="Next page">▶</button>
+      <div class="progress" id="progress"></div>
+    </div>
+  </main>
+  <script src="js/script.js"></script>
+</body>
+</html>
