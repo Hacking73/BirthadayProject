@@ -1,63 +1,15 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Happy Birthday</title>
-<link rel="stylesheet" href="style.css">
-</head>
-<body>
-
-<!-- Passcode Screen -->
-<section id="passcode">
-    <img src="assets/heart-lock.png" alt="">
-    <h2>ENTER PASSCODE</h2>
-    <input type="password" id="code" maxlength="4">
-    <button onclick="checkCode()">Unlock</button>
-</section>
-
-<!-- Welcome Screen -->
-<section id="welcome" style="display:none;">
-    <h1>Happy Birthday, Akka 💖</h1>
-    <img src="assets/birthday-bear.jpg" alt="">
-    <button onclick="nextPage()">Yes</button>
-</section>
-
-<!-- Balloon Page -->
-<section id="balloons" style="display:none;">
-    <h2>Pop all 4 balloons</h2>
-
-    <img src="assets/balloon-blue.png">
-    <img src="assets/balloon-green.png">
-    <img src="assets/balloon-pink.png">
-    <img src="assets/balloon-purple.png">
-</section>
-
-<!-- Cake Page -->
-<section id="cake" style="display:none;">
-    <h2>Blow the candle</h2>
-    <img src="assets/cake-on.png" id="cakeImage">
-</section>
-
-<!-- Bouquet -->
-<section id="bouquet" style="display:none;">
-    <h2>Your Rose Bouquet 🌹</h2>
-    <img src="assets/rose-bouquet.png">
-</section>
-
-<!-- Letter -->
-<section id="letter" style="display:none;">
-    <h2>A Message From My Heart</h2>
-    <img src="assets/envelope-closed.png">
-</section>
-
-<!-- Gift -->
 <section id="gift" style="display:none;">
-    <h2>One Last Thing...</h2>
-    <img src="assets/gift.png">
+    
+    <div class="final-card">
+
+        <img src="assets/birthday-cat.png" class="final-img">
+
+        <h1>Lots of love for you ❤️</h1>
+
+        <p>Once Again, Happy Birthday Akka!</p>
+
+        <button onclick="location.reload()">↻ Replay</button>
+
+    </div>
+
 </section>
-
-<script src="script.js"></script>
-
-</body>
-</html>
