@@ -1,336 +1,101 @@
-// =====================================
-// SETTINGS
-// =====================================
+// CONFIG
+const PASSCODE = "1234";
 
-const CORRECT_PIN = "2580";
-let enteredPin = "";
+// CHECK PASSCODE
+function checkCode() {
+    const input = document.getElementById("code").value;
 
-// =====================================
-// PIN INPUT
-// =====================================
-
-function addDigit(number) {
-
-    if (enteredPin.length >= 4) return;
-
-    enteredPin += number;
-
-    document.getElementById(
-        `box${enteredPin.length}`
-    ).textContent = number;
-
-    // Auto check after 4 digits
-
-    if (enteredPin.length === 4) {
-
-        setTimeout(checkPin, 300);
-
+    if (input === PASSCODE) {
+        document.getElementById("passcode").style.display = "none";
+        document.getElementById("welcome").style.display = "block";
+    } else {
+        alert("Wrong Passcode");
     }
 }
 
-// =====================================
-// CHECK PIN
-// =====================================
+// NEXT SCREEN
+function nextPage() {
+    document.getElementById("welcome").style.display = "none";
+    document.getElementById("balloons").style.display = "block";
+}
 
-function checkPin() {
+// BALLOON POP
+let popped = 0;
 
-    if (enteredPin === CORRECT_PIN) {
+const balloons = document.querySelectorAll("#balloons img");
 
-        successAnimation();
+balloons.forEach(balloon => {
+    balloon.addEventListener("click", () => {
+
+        balloon.style.visibility = "hidden";
+        popped++;
+
+        if (popped === 4) {
+            setTimeout(() => {
+                document.getElementById("balloons").style.display = "none";
+                document.getElementById("cake").style.display = "block";
+            }, 1000);
+        }
+    });
+});
+
+// BLOW CANDLE
+const cake = document.getElementById("cakeImage");
+
+if (cake) {
+    cake.addEventListener("click", () => {
+
+        cake.src = "assets/cake-off.png";
 
         setTimeout(() => {
-
-            // Next page
-
-            window.location.href =
-                "countdown.html";
-
+            document.getElementById("cake").style.display = "none";
+            document.getElementById("bouquet").style.display = "block";
         }, 1500);
 
-    } else {
+    });
+}
 
-        wrongAnimation();
+// CLICK BOUQUET
+const bouquet = document.querySelector("#bouquet img");
 
-    }
+if (bouquet) {
+
+    bouquet.addEventListener("click", () => {
+
+        document.getElementById("bouquet").style.display = "none";
+        document.getElementById("letter").style.display = "block";
+
+    });
 
 }
 
-// =====================================
-// CLEAR PIN
-// =====================================
+// OPEN ENVELOPE
+const envelope = document.querySelector("#letter img");
 
-function clearPin() {
+if (envelope) {
 
-    enteredPin = "";
+    envelope.addEventListener("click", () => {
 
-    for (let i = 1; i <= 4; i++) {
-
-        document.getElementById(
-            `box${i}`
-        ).textContent = "";
-
-    }
-
-}
-
-// =====================================
-// WRONG PIN
-// =====================================
-
-function wrongAnimation() {
-
-    const boxes =
-        document.querySelector(".pin-display");
-
-    boxes.style.animation =
-        "shake .4s";
-
-    setTimeout(() => {
-
-        boxes.style.animation = "";
-
-        clearPin();
-
-        alert(
-            "Wrong Passcode ❌"
-        );
-
-    }, 400);
-
-}
-
-// =====================================
-// SUCCESS PIN
-// =====================================
-
-function successAnimation() {
-
-    document
-        .querySelectorAll(".pin-box")
-        .forEach(box => {
-
-            box.style.background =
-                "#2ecc71";
-
-        });
-
-}
-
-// =====================================
-// FULLSCREEN
-// =====================================
-
-function toggleFullscreen() {
-
-    if (!document.fullscreenElement) {
-
-        document.documentElement
-            .requestFullscreen();
-
-    } else {
-
-        document.exitFullscreen();
-
-    }
-
-}
-
-// =====================================
-// MUSIC
-// =====================================
-
-const musicBtn =
-    document.getElementById("musicBtn");
-
-const music =
-    document.getElementById("birthdayMusic");
-
-if (musicBtn && music) {
-
-    musicBtn.addEventListener(
-        "click",
-        () => {
-
-            if (music.paused) {
-
-                music.play();
-
-                musicBtn.innerHTML = "❚❚";
-
-            } else {
-
-                music.pause();
-
-                musicBtn.innerHTML = "▶";
-
-            }
-
-        }
-    );
-
-}
-
-// =====================================
-// SOUND BUTTON
-// =====================================
-
-const soundBtn =
-    document.getElementById("soundBtn");
-
-if (soundBtn && music) {
-
-    soundBtn.addEventListener(
-        "click",
-        () => {
-
-            music.muted =
-                !music.muted;
-
-            soundBtn.innerHTML =
-                music.muted
-                    ? "🔇"
-                    : "🔊";
-
-        }
-    );
-
-}
-
-// =====================================
-// ENTER KEY SUPPORT
-// =====================================
-
-document.addEventListener(
-    "keydown",
-    event => {
-
-        const key = event.key;
-
-        if (!isNaN(key)) {
-
-            addDigit(key);
-
-        }
-
-        if (
-            key === "Backspace"
-        ) {
-
-            clearPin();
-
-        }
-
-    }
-);
-
-// =====================================
-// LOAD EFFECT
-// =====================================
-
-window.addEventListener(
-    "load",
-    () => {
-
-        document.body.style.opacity =
-            "0";
+        envelope.src = "assets/envelope-open.png";
 
         setTimeout(() => {
+            document.getElementById("letter").style.display = "none";
+            document.getElementById("gift").style.display = "block";
+        }, 1500);
 
-            document.body.style.transition =
-                "opacity .8s ease";
-
-            document.body.style.opacity =
-                "1";
-
-        }, 100);
-
-    }
-);
-
-// =====================================
-// FLOATING CONFETTI
-// =====================================
-
-function createConfetti() {
-
-    const container =
-        document.querySelector(
-            ".confetti-container"
-        );
-
-    if (!container) return;
-
-    const icons = [
-        "🎉",
-        "✨",
-        "⭐",
-        "🎊"
-    ];
-
-    setInterval(() => {
-
-        const item =
-            document.createElement(
-                "span"
-            );
-
-        item.innerHTML =
-            icons[
-                Math.floor(
-                    Math.random() *
-                    icons.length
-                )
-            ];
-
-        item.style.position =
-            "absolute";
-
-        item.style.left =
-            Math.random() * 100 +
-            "%";
-
-        item.style.top =
-            "-20px";
-
-        item.style.fontSize =
-            Math.random() * 10 +
-            12 +
-            "px";
-
-        item.style.animation =
-            "fall 6s linear";
-
-        container.appendChild(
-            item
-        );
-
-        setTimeout(() => {
-
-            item.remove();
-
-        }, 6000);
-
-    }, 500);
+    });
 
 }
 
-createConfetti();
+// GIFT CLICK
+const gift = document.querySelector("#gift img");
 
-// =====================================
-// SHAKE ANIMATION STYLE
-// =====================================
+if (gift) {
 
-const style =
-document.createElement("style");
+    gift.addEventListener("click", () => {
 
-style.innerHTML = `
-@keyframes shake{
-    0%{transform:translateX(0);}
-    25%{transform:translateX(-8px);}
-    50%{transform:translateX(8px);}
-    75%{transform:translateX(-8px);}
-    100%{transform:translateX(0);}
+        alert("🎂 Happy Birthday! 🎉");
+
+    });
+
 }
-`;
-
-document.head.appendChild(style);
