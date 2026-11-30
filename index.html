@@ -3,103 +3,59 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Birthday Surprise - Passcode</title>
-
+<title>Happy Birthday</title>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-<div class="phone">
+<!-- Passcode Screen -->
+<section id="passcode">
+    <img src="assets/heart-lock.png" alt="">
+    <h2>ENTER PASSCODE</h2>
+    <input type="password" id="code" maxlength="4">
+    <button onclick="checkCode()">Unlock</button>
+</section>
 
-    <!-- Confetti Background -->
-    <div class="confetti-container">
-        <span>🎉</span>
-        <span>⭐</span>
-        <span>🎊</span>
-        <span>✨</span>
-        <span>🎉</span>
-        <span>⭐</span>
-    </div>
+<!-- Welcome Screen -->
+<section id="welcome" style="display:none;">
+    <h1>Happy Birthday, Akka 💖</h1>
+    <img src="assets/birthday-bear.jpg" alt="">
+    <button onclick="nextPage()">Yes</button>
+</section>
 
-    <!-- Top Buttons -->
-    <div class="top-buttons">
+<!-- Balloon Page -->
+<section id="balloons" style="display:none;">
+    <h2>Pop all 4 balloons</h2>
 
-        <button class="circle-btn" id="soundBtn">
-            🔊
-        </button>
+    <img src="assets/balloon-blue.png">
+    <img src="assets/balloon-green.png">
+    <img src="assets/balloon-pink.png">
+    <img src="assets/balloon-purple.png">
+</section>
 
-        <button class="circle-btn" onclick="toggleFullscreen()">
-            ⛶
-        </button>
+<!-- Cake Page -->
+<section id="cake" style="display:none;">
+    <h2>Blow the candle</h2>
+    <img src="assets/cake-on.png" id="cakeImage">
+</section>
 
-    </div>
+<!-- Bouquet -->
+<section id="bouquet" style="display:none;">
+    <h2>Your Rose Bouquet 🌹</h2>
+    <img src="assets/rose-bouquet.png">
+</section>
 
-    <!-- Main Content -->
-    <div class="passcode-page">
+<!-- Letter -->
+<section id="letter" style="display:none;">
+    <h2>A Message From My Heart</h2>
+    <img src="assets/envelope-closed.png">
+</section>
 
-        <!-- Lock Image -->
-        <img
-            src="assets/heart-lock.png"
-            alt="Heart Lock"
-            class="heart-lock"
-        >
-
-        <h3 class="title">
-            ENTER PASSCODE
-        </h3>
-
-        <!-- Passcode Boxes -->
-        <div class="pin-display">
-
-            <div class="pin-box" id="box1"></div>
-            <div class="pin-box" id="box2"></div>
-            <div class="pin-box" id="box3"></div>
-            <div class="pin-box" id="box4"></div>
-
-        </div>
-
-        <p class="subtitle">
-            Something special is waiting for you
-        </p>
-
-        <div class="divider"></div>
-
-        <!-- Keypad -->
-        <div class="keypad">
-
-            <button onclick="addDigit('1')">1</button>
-            <button onclick="addDigit('2')">2</button>
-            <button onclick="addDigit('3')">3</button>
-
-            <button onclick="addDigit('4')">4</button>
-            <button onclick="addDigit('5')">5</button>
-            <button onclick="addDigit('6')">6</button>
-
-            <button onclick="addDigit('7')">7</button>
-            <button onclick="addDigit('8')">8</button>
-            <button onclick="addDigit('9')">9</button>
-
-            <div></div>
-
-            <button onclick="addDigit('0')">0</button>
-
-            <button onclick="clearPin()">✕</button>
-
-        </div>
-
-    </div>
-
-    <!-- Play Button -->
-    <button id="musicBtn" class="play-btn">
-        ▶
-    </button>
-
-</div>
-
-<!-- Background Music -->
-<audio id="birthdayMusic" loop>
-    <source src="assets/birthday-song.mp3" type="audio/mpeg">
-</audio>
+<!-- Gift -->
+<section id="gift" style="display:none;">
+    <h2>One Last Thing...</h2>
+    <img src="assets/gift.png">
+</section>
 
 <script src="script.js"></script>
 
