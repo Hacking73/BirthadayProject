@@ -1,189 +1,92 @@
-// CONFIG
 const PASSCODE = "1234";
-
-// CHECK PASSCODEconst PASSCODE = "1234";
-
-// CHECK PASSCODE
-function checkCode() {
-    const input = document.getElementById("code").value;
-
-    if (input === PASSCODE) {
-        document.getElementById("passcode").style.display = "none";
-        document.getElementById("welcome").style.display = "flex";
-    } else {
-        alert("Wrong Passcode");
-    }
-}
-
-// NEXT SCREEN
-function nextPage() {
-    document.getElementById("welcome").style.display = "none";
-    document.getElementById("balloons").style.display = "flex";
-}
-
-// BALLOON POP
 let popped = 0;
 
-window.onload = function () {
-
-    const balloons = document.querySelectorAll("#balloons img");
-
-    balloons.forEach(balloon => {
-
-        balloon.addEventListener("click", () => {
-
-            balloon.style.visibility = "hidden";
-            popped++;
-
-            if (popped === 4) {
-
-                setTimeout(() => {
-
-                    document.getElementById("balloons").style.display = "none";
-                    document.getElementById("cake").style.display = "flex";
-
-                }, 800);
-
-            }
-
-        });
-
+// Show Page
+function showPage(pageId) {
+    document.querySelectorAll(".page").forEach(page => {
+        page.classList.remove("active");
     });
 
-    // CAKE
-    const cake = document.getElementById("cakeImage");
+    document.getElementById(pageId).classList.add("active");
+}
 
-    if (cake) {
-
-        cake.addEventListener("click", () => {
-
-            cake.src = "assets/cake-off.png";
-
-            setTimeout(() => {
-
-                document.getElementById("cake").style.display = "none";
-                document.getElementById("bouquet").style.display = "flex";
-
-            }, 1500);
-
-        });
-
-    }
-
-    // BOUQUET
-    const bouquet = document.querySelector("#bouquet img");
-
-    if (bouquet) {
-
-        bouquet.addEventListener("click", () => {
-
-            document.getElementById("bouquet").style.display = "none";
-            document.getElementById("letter").style.display = "flex";
-
-        });
-
-    }
-
-    // LETTER
-    const envelope = document.querySelector("#letter img");
-
-    if (envelope) {
-
-      
+// Passcode Check
 function checkCode() {
-    const input = document.getElementById("code").value;
+    const code = document.getElementById("code").value;
 
-    if (input === PASSCODE) {
-        document.getElementById("passcode").style.display = "none";
-        document.getElementById("welcome").style.display = "block";
+    if (code === PASSCODE) {
+        showPage("welcomePage");
     } else {
-        alert("Wrong Passcode");
+        alert("Wrong Passcode!");
     }
 }
 
-// NEXT SCREEN
-function nextPage() {
-    document.getElementById("welcome").style.display = "none";
-    document.getElementById("balloons").style.display = "block";
-}
+// Balloon Pop
+function pop(balloon) {
+    balloon.style.visibility = "hidden";
+    popped++;
 
-// BALLOON POP
-let popped = 0;
-
-const balloons = document.querySelectorAll("#balloons img");
-
-balloons.forEach(balloon => {
-    balloon.addEventListener("click", () => {
-
-        balloon.style.visibility = "hidden";
-        popped++;
-
-        if (popped === 4) {
-            setTimeout(() => {
-                document.getElementById("balloons").style.display = "none";
-                document.getElementById("cake").style.display = "block";
-            }, 1000);
-        }
-    });
-});
-
-// BLOW CANDLE
-const cake = document.getElementById("cakeImage");
-
-if (cake) {
-    cake.addEventListener("click", () => {
-
-        cake.src = "assets/cake-off.png";
-
+    if (popped === 4) {
         setTimeout(() => {
-            document.getElementById("cake").style.display = "none";
-            document.getElementById("bouquet").style.display = "block";
-        }, 1500);
-
-    });
+            showPage("cakePage");
+        }, 800);
+    }
 }
 
-// CLICK BOUQUET
-const bouquet = document.querySelector("#bouquet img");
+// Cake Click
+function blowCandle() {
 
-if (bouquet) {
+    const cake = document.getElementById("cake");
 
-    bouquet.addEventListener("click", () => {
+    cake.src = "assets/cake-off.png";
 
-        document.getElementById("bouquet").style.display = "none";
-        document.getElementById("letter").style.display = "block";
-
-    });
-
+    setTimeout(() => {
+        showPage("bouquetPage");
+    }, 1200);
 }
 
-// OPEN ENVELOPE
-const envelope = document.querySelector("#letter img");
-
-if (envelope) {
-
-    envelope.addEventListener("click", () => {
-
-        envelope.src = "assets/envelope-open.png";
-
-        setTimeout(() => {
-            document.getElementById("letter").style.display = "none";
-            document.getElementById("gift").style.display = "block";
-        }, 1500);
-
-    });
-
+// Bouquet Click
+function openBouquet() {
+    showPage("letterPage");
 }
 
-// GIFT CLICK
-const gift = document.querySelector("#gift img");
+// Envelope Open
+function openLetter() {
 
-if (gift) {
+    const envelope = document.getElementById("envelope");
 
-    gift.addEventListener("click", () => {
+    envelope.src = "assets/envelope-open.png";
 
-        alert("🎂 Happy Birthday! 🎉");
+    setTimeout(() => {
 
-    });
+        document.getElementById("letterContent").innerHTML = `
+            <div class="message-card">
+
+                <h2>Dear Akka ❤️</h2>
+
+                <p>
+                    Happy Birthday!<br><br>
+
+                    Wishing you happiness,
+                    success and lots of love. 💖
+                    <br><br>
+
+                    Have a wonderful year ahead.
+                </p>
+
+                <button onclick="showPage('giftPage')">
+                    Continue
+                </button>
+
+            </div>
+        `;
+
+    }, 1000);
+}
+
+// Final Gift
+function showFinal() {
+
+    showPage("finalPage");
 
 }
