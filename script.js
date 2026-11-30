@@ -1,260 +1,336 @@
-@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+// =====================================
+// SETTINGS
+// =====================================
 
-*{
-    margin:0;
-    padding:0;
-    box-sizing:border-box;
-    font-family:'Poppins',sans-serif;
+const CORRECT_PIN = "2580";
+let enteredPin = "";
+
+// =====================================
+// PIN INPUT
+// =====================================
+
+function addDigit(number) {
+
+    if (enteredPin.length >= 4) return;
+
+    enteredPin += number;
+
+    document.getElementById(
+        `box${enteredPin.length}`
+    ).textContent = number;
+
+    // Auto check after 4 digits
+
+    if (enteredPin.length === 4) {
+
+        setTimeout(checkPin, 300);
+
+    }
 }
 
-body{
-    min-height:100vh;
-    display:flex;
-    justify-content:center;
-    align-items:center;
-    background:linear-gradient(
-        180deg,
-        #24001b,
-        #83003c
+// =====================================
+// CHECK PIN
+// =====================================
+
+function checkPin() {
+
+    if (enteredPin === CORRECT_PIN) {
+
+        successAnimation();
+
+        setTimeout(() => {
+
+            // Next page
+
+            window.location.href =
+                "countdown.html";
+
+        }, 1500);
+
+    } else {
+
+        wrongAnimation();
+
+    }
+
+}
+
+// =====================================
+// CLEAR PIN
+// =====================================
+
+function clearPin() {
+
+    enteredPin = "";
+
+    for (let i = 1; i <= 4; i++) {
+
+        document.getElementById(
+            `box${i}`
+        ).textContent = "";
+
+    }
+
+}
+
+// =====================================
+// WRONG PIN
+// =====================================
+
+function wrongAnimation() {
+
+    const boxes =
+        document.querySelector(".pin-display");
+
+    boxes.style.animation =
+        "shake .4s";
+
+    setTimeout(() => {
+
+        boxes.style.animation = "";
+
+        clearPin();
+
+        alert(
+            "Wrong Passcode ❌"
+        );
+
+    }, 400);
+
+}
+
+// =====================================
+// SUCCESS PIN
+// =====================================
+
+function successAnimation() {
+
+    document
+        .querySelectorAll(".pin-box")
+        .forEach(box => {
+
+            box.style.background =
+                "#2ecc71";
+
+        });
+
+}
+
+// =====================================
+// FULLSCREEN
+// =====================================
+
+function toggleFullscreen() {
+
+    if (!document.fullscreenElement) {
+
+        document.documentElement
+            .requestFullscreen();
+
+    } else {
+
+        document.exitFullscreen();
+
+    }
+
+}
+
+// =====================================
+// MUSIC
+// =====================================
+
+const musicBtn =
+    document.getElementById("musicBtn");
+
+const music =
+    document.getElementById("birthdayMusic");
+
+if (musicBtn && music) {
+
+    musicBtn.addEventListener(
+        "click",
+        () => {
+
+            if (music.paused) {
+
+                music.play();
+
+                musicBtn.innerHTML = "❚❚";
+
+            } else {
+
+                music.pause();
+
+                musicBtn.innerHTML = "▶";
+
+            }
+
+        }
     );
+
 }
 
-.phone{
-    width:320px;
-    height:660px;
-    background:linear-gradient(
-        180deg,
-        #ffdce8,
-        #ffe7ef
+// =====================================
+// SOUND BUTTON
+// =====================================
+
+const soundBtn =
+    document.getElementById("soundBtn");
+
+if (soundBtn && music) {
+
+    soundBtn.addEventListener(
+        "click",
+        () => {
+
+            music.muted =
+                !music.muted;
+
+            soundBtn.innerHTML =
+                music.muted
+                    ? "🔇"
+                    : "🔊";
+
+        }
     );
-    border:6px solid #43394b;
-    border-radius:45px;
-    position:relative;
-    overflow:hidden;
+
 }
 
-/* TOP BUTTONS */
+// =====================================
+// ENTER KEY SUPPORT
+// =====================================
 
-.top-buttons{
-    position:absolute;
-    top:15px;
-    right:12px;
-    display:flex;
-    gap:10px;
-    z-index:10;
-}
+document.addEventListener(
+    "keydown",
+    event => {
 
-.circle-btn{
-    width:58px;
-    height:58px;
-    border:none;
-    border-radius:50%;
-    background:#696466;
-    color:white;
-    font-size:24px;
-    cursor:pointer;
-}
+        const key = event.key;
 
-/* PASSCODE AREA */
+        if (!isNaN(key)) {
 
-.passcode-page{
-    width:100%;
-    height:100%;
-    padding-top:90px;
-    display:flex;
-    flex-direction:column;
-    align-items:center;
-}
+            addDigit(key);
 
-.heart-lock{
-    width:120px;
-    margin-bottom:15px;
-}
+        }
 
-.title{
-    color:#c4286c;
-    font-size:14px;
-    letter-spacing:1px;
-    margin-top:5px;
-}
+        if (
+            key === "Backspace"
+        ) {
 
-.pin-display{
-    display:flex;
-    gap:5px;
-    margin-top:15px;
-}
+            clearPin();
 
-.pin-box{
-    width:38px;
-    height:38px;
-    background:#d63581;
-    color:white;
-    font-size:22px;
-    font-weight:700;
-    display:flex;
-    justify-content:center;
-    align-items:center;
-}
+        }
 
-.subtitle{
-    margin-top:8px;
-    color:#9e5975;
-    font-size:11px;
-}
-
-.divider{
-    width:130px;
-    height:2px;
-    background:#f5c7d9;
-    margin:18px 0;
-}
-
-/* KEYPAD */
-
-.keypad{
-    display:grid;
-    grid-template-columns:
-    repeat(3,60px);
-
-    gap:14px;
-    justify-content:center;
-}
-
-.keypad button{
-    width:45px;
-    height:45px;
-
-    border:none;
-    border-radius:50%;
-
-    background:#fff;
-
-    color:#bf356f;
-
-    font-size:22px;
-    font-style:italic;
-
-    box-shadow:
-    0 3px 8px rgba(0,0,0,.18);
-
-    cursor:pointer;
-
-    transition:.2s;
-}
-
-.keypad button:hover{
-    transform:scale(1.08);
-}
-
-/* PLAY BUTTON */
-
-.play-btn{
-    position:absolute;
-    bottom:16px;
-    left:16px;
-
-    width:64px;
-    height:64px;
-
-    border-radius:50%;
-
-    border:3px solid white;
-
-    background:#4a4346;
-
-    color:white;
-
-    font-size:24px;
-
-    cursor:pointer;
-}
-
-/* CONFETTI */
-
-.confetti-container{
-    position:absolute;
-    inset:0;
-    pointer-events:none;
-}
-
-.confetti-container span{
-    position:absolute;
-    font-size:16px;
-    animation:fall 6s linear infinite;
-}
-
-.confetti-container span:nth-child(1){
-    left:10%;
-    top:-10px;
-}
-
-.confetti-container span:nth-child(2){
-    left:25%;
-    top:20px;
-}
-
-.confetti-container span:nth-child(3){
-    left:60%;
-    top:-5px;
-}
-
-.confetti-container span:nth-child(4){
-    left:80%;
-    top:15px;
-}
-
-.confetti-container span:nth-child(5){
-    left:45%;
-    top:0;
-}
-
-.confetti-container span:nth-child(6){
-    left:90%;
-    top:10px;
-}
-
-/* CLOUDS */
-
-.phone::before{
-    content:"☁ ☁ ☁";
-    position:absolute;
-    bottom:5px;
-    left:0;
-    width:100%;
-    font-size:55px;
-    color:#f5c8d7;
-}
-
-.phone::after{
-    content:"❤";
-    position:absolute;
-    bottom:180px;
-    right:35px;
-    color:#f6a5c0;
-    font-size:18px;
-}
-
-/* ANIMATION */
-
-@keyframes fall{
-
-    0%{
-        transform:translateY(-20px);
     }
+);
 
-    100%{
-        transform:translateY(700px);
+// =====================================
+// LOAD EFFECT
+// =====================================
+
+window.addEventListener(
+    "load",
+    () => {
+
+        document.body.style.opacity =
+            "0";
+
+        setTimeout(() => {
+
+            document.body.style.transition =
+                "opacity .8s ease";
+
+            document.body.style.opacity =
+                "1";
+
+        }, 100);
+
     }
+);
+
+// =====================================
+// FLOATING CONFETTI
+// =====================================
+
+function createConfetti() {
+
+    const container =
+        document.querySelector(
+            ".confetti-container"
+        );
+
+    if (!container) return;
+
+    const icons = [
+        "🎉",
+        "✨",
+        "⭐",
+        "🎊"
+    ];
+
+    setInterval(() => {
+
+        const item =
+            document.createElement(
+                "span"
+            );
+
+        item.innerHTML =
+            icons[
+                Math.floor(
+                    Math.random() *
+                    icons.length
+                )
+            ];
+
+        item.style.position =
+            "absolute";
+
+        item.style.left =
+            Math.random() * 100 +
+            "%";
+
+        item.style.top =
+            "-20px";
+
+        item.style.fontSize =
+            Math.random() * 10 +
+            12 +
+            "px";
+
+        item.style.animation =
+            "fall 6s linear";
+
+        container.appendChild(
+            item
+        );
+
+        setTimeout(() => {
+
+            item.remove();
+
+        }, 6000);
+
+    }, 500);
 
 }
 
-/* MOBILE */
+createConfetti();
 
-@media(max-width:480px){
+// =====================================
+// SHAKE ANIMATION STYLE
+// =====================================
 
-    .phone{
-        width:95vw;
-        height:95vh;
-    }
+const style =
+document.createElement("style");
 
+style.innerHTML = `
+@keyframes shake{
+    0%{transform:translateX(0);}
+    25%{transform:translateX(-8px);}
+    50%{transform:translateX(8px);}
+    75%{transform:translateX(-8px);}
+    100%{transform:translateX(0);}
 }
+`;
+
+document.head.appendChild(style);
