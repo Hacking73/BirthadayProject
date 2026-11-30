@@ -2,142 +2,147 @@
     margin:0;
     padding:0;
     box-sizing:border-box;
-    font-family:'Poppins',sans-serif;
+    font-family:Arial,sans-serif;
 }
 
 body{
-    background:linear-gradient(to bottom,#ffd6e7,#ffc0d9);
+    background:linear-gradient(180deg,#ffd6ea,#ffc0d9);
     min-height:100vh;
-    text-align:center;
-    color:#c2185b;
+    overflow-x:hidden;
 }
 
-section{
-    padding:40px 20px;
+.page{
     min-height:100vh;
-    display:flex;
+    display:none;
     flex-direction:column;
     justify-content:center;
     align-items:center;
+    text-align:center;
+    padding:20px;
+}
+
+.page.active{
+    display:flex;
 }
 
 h1{
+    color:#d81b60;
     font-size:40px;
-    margin-bottom:20px;
+    margin-bottom:15px;
 }
 
 h2{
-    font-size:30px;
+    color:#d81b60;
     margin-bottom:20px;
 }
 
 img{
     max-width:250px;
     margin:20px;
-    transition:.3s;
-}
-
-img:hover{
-    transform:scale(1.05);
-}
-
-#code{
-    width:220px;
-    padding:12px;
-    border:none;
-    outline:none;
-    border-radius:10px;
-    font-size:20px;
-    text-align:center;
-    margin:15px 0;
 }
 
 button{
-    background:#ff2d7a;
+    background:#ff4081;
     color:white;
     border:none;
-    padding:12px 30px;
+    padding:12px 25px;
     border-radius:30px;
     cursor:pointer;
     font-size:16px;
-    font-weight:600;
     transition:.3s;
 }
 
 button:hover{
-    background:#e6005c;
-    transform:translateY(-3px);
+    background:#e91e63;
+    transform:scale(1.05);
 }
 
-#balloons img{
-    width:120px;
-    cursor:pointer;
+input{
+    padding:12px;
+    border:none;
+    border-radius:10px;
+    width:220px;
+    text-align:center;
+    font-size:18px;
+    margin:15px 0;
 }
 
-#balloons{
+.balloons{
+    display:flex;
     gap:15px;
+    flex-wrap:wrap;
+    justify-content:center;
 }
 
-#cakeImage{
-    width:280px;
+.balloons img{
+    width:90px;
+    cursor:pointer;
+    transition:.3s;
+}
+
+.balloons img:hover{
+    transform:translateY(-10px);
+}
+
+#cake{
+    width:250px;
     cursor:pointer;
 }
 
-#letter img{
-    width:320px;
+#giftPage img{
+    width:130px;
     cursor:pointer;
+    animation:bounce 1s infinite;
 }
 
-#gift img{
-    width:150px;
-    cursor:pointer;
-    animation:shake 1s infinite;
-}
-
-@keyframes shake{
-    0%{transform:rotate(0deg);}
-    25%{transform:rotate(5deg);}
-    50%{transform:rotate(-5deg);}
-    75%{transform:rotate(5deg);}
-    100%{transform:rotate(0deg);}
-}
-
-#bouquet img{
-    width:300px;
-}
-
-.message-card,
 .final-card{
-    background:white;
+    background:#fff;
     padding:25px;
     border-radius:20px;
-    max-width:500px;
-    box-shadow:0 8px 25px rgba(0,0,0,.15);
+    box-shadow:0 5px 15px rgba(0,0,0,0.15);
+    max-width:450px;
 }
 
-.final-img{
+.final-card img{
     width:220px;
+}
+
+@keyframes bounce{
+    0%{
+        transform:translateY(0);
+    }
+    50%{
+        transform:translateY(-10px);
+    }
+    100%{
+        transform:translateY(0);
+    }
 }
 
 @media(max-width:768px){
 
     h1{
-        font-size:30px;
+        font-size:28px;
     }
 
     h2{
-        font-size:24px;
+        font-size:22px;
     }
 
     img{
         max-width:200px;
     }
 
-    #cakeImage{
-        width:220px;
+    .balloons img{
+        width:70px;
     }
 
-    #letter img{
-        width:250px;
+    #cake{
+        width:200px;
     }
+
+    .final-card img{
+        width:170px;
+    }
+
 }
