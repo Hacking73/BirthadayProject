@@ -1,109 +1,298 @@
-// Birthday surprise website — edit these settings for your own celebration.
-const CONFIG = {
-  birthdayName: "Santosh",
-  passcode: "2026", // Change this to the 4-digit code you want.
-  countdownSeconds: 0
+// ---------------------------------------
+// PAGE NAVIGATION
+// ---------------------------------------
+
+function showPage(pageNumber) {
+    document.querySelectorAll('.page').forEach(page => {
+        page.classList.remove('active');
+    });
+
+    document
+        .getElementById(`page${pageNumber}`)
+        .classList.add('active');
+}
+
+// ---------------------------------------
+// PASSCODE PAGE
+// ---------------------------------------
+
+const CORRECT_CODE = "1430";
+
+function checkPasscode() {
+
+    let enteredCode = "";
+
+    document.querySelectorAll('.code').forEach(input => {
+        enteredCode += input.value;
+    });
+
+    if (enteredCode === CORRECT_CODE) {
+
+        showPage(2);
+
+        setTimeout(() => {
+            showPage(3);
+        }, 3000);
+
+    } else {
+        alert("Wrong Passcode ❤️");
+    }
+}
+
+// Auto move to next input
+document.addEventListener("DOMContentLoaded", () => {
+
+    const inputs = document.querySelectorAll(".code");
+
+    inputs.forEach((input, index) => {
+
+        input.addEventListener("input", () => {
+
+            if (
+                input.value.length === 1 &&
+                index < inputs.length - 1
+            ) {
+                inputs[index + 1].focus();
+            }
+
+        });
+
+    });
+
+});
+
+// ---------------------------------------
+// BALLOON GAME
+// ---------------------------------------
+
+let balloonsPopped = 0;
+
+function popBalloon(balloon) {
+
+    balloon.innerHTML = "💥";
+    balloon.style.transform = "scale(1.4)";
+    balloon.style.opacity = "0.5";
+    balloon.style.pointerEvents = "none";
+
+    balloonsPopped++;
+
+    if (balloonsPopped === 4) {
+
+        setTimeout(() => {
+            showPage(4);
+        }, 1200);
+    }
+}
+
+// ---------------------------------------
+// CANDLE PAGE
+// ---------------------------------------
+
+function blowCandle() {
+
+    const candle =
+        document.querySelector(".candle");
+
+    candle.innerHTML = "🕯";
+
+    setTimeout(() => {
+        showPage(6);
+    }, 1500);
+}
+
+// ---------------------------------------
+// FLOWER BOUQUET
+// ---------------------------------------
+
+function openBouquetPage() {
+    showPage(6);
+}
+
+// ---------------------------------------
+// ENVELOPE PAGE
+// ---------------------------------------
+
+function openEnvelope() {
+    showPage(8);
+}
+
+// ---------------------------------------
+// LETTER PAGES
+// ---------------------------------------
+
+function nextLetterPage(page) {
+    showPage(page);
+}
+
+// ---------------------------------------
+// GIFT BOX
+// ---------------------------------------
+
+function openGift() {
+
+    createConfetti();
+
+    setTimeout(() => {
+        showPage(10);
+    }, 1500);
+}
+
+// ---------------------------------------
+// CONFETTI EFFECT
+// ---------------------------------------
+
+function createConfetti() {
+
+    const colors = [
+        "#ff4f93",
+        "#ff7eb6",
+        "#ffd166",
+        "#06d6a0",
+        "#118ab2",
+        "#ef476f"
+    ];
+
+    for (let i = 0; i < 150; i++) {
+
+        const confetti =
+            document.createElement("div");
+
+        confetti.classList.add("confetti");
+
+        confetti.style.left =
+            Math.random() * 100 + "%";
+
+        confetti.style.background =
+            colors[Math.floor(
+                Math.random() * colors.length
+            )];
+
+        confetti.style.top = "-20px";
+
+        confetti.style.width =
+            Math.random() * 12 + 5 + "px";
+
+        confetti.style.height =
+            Math.random() * 12 + 5 + "px";
+
+        confetti.style.animationDuration =
+            Math.random() * 3 + 2 + "s";
+
+        document.body.appendChild(confetti);
+
+        setTimeout(() => {
+            confetti.remove();
+        }, 5000);
+    }
+}
+
+// ---------------------------------------
+// FLOATING HEARTS
+// ---------------------------------------
+
+function createHearts() {
+
+    const heartsContainer =
+        document.getElementById("hearts");
+
+    if (!heartsContainer) return;
+
+    for (let i = 0; i < 30; i++) {
+
+        const heart =
+            document.createElement("div");
+
+        heart.classList.add("heart");
+
+        heart.innerHTML = "💖";
+
+        heart.style.left =
+            Math.random() * 100 + "%";
+
+        heart.style.fontSize =
+            Math.random() * 20 + 15 + "px";
+
+        heart.style.animationDuration =
+            Math.random() * 10 + 5 + "s";
+
+        heart.style.animationDelay =
+            Math.random() * 5 + "s";
+
+        heartsContainer.appendChild(heart);
+    }
+}
+
+// ---------------------------------------
+// TYPEWRITER EFFECT
+// ---------------------------------------
+
+function typeWriter(elementId, text, speed = 80) {
+
+    const element =
+        document.getElementById(elementId);
+
+    if (!element) return;
+
+    element.innerHTML = "";
+
+    let i = 0;
+
+    function type() {
+
+        if (i < text.length) {
+
+            element.innerHTML += text.charAt(i);
+
+            i++;
+
+            setTimeout(type, speed);
+        }
+    }
+
+    type();
+}
+
+// ---------------------------------------
+// MUSIC SUPPORT (OPTIONAL)
+// ---------------------------------------
+
+function playMusic() {
+
+    const audio =
+        document.getElementById("birthdayMusic");
+
+    if (audio) {
+        audio.play();
+    }
+}
+
+function pauseMusic() {
+
+    const audio =
+        document.getElementById("birthdayMusic");
+
+    if (audio) {
+        audio.pause();
+    }
+}
+
+// ---------------------------------------
+// REPLAY
+// ---------------------------------------
+
+function replayCard() {
+
+    balloonsPopped = 0;
+
+    location.reload();
+}
+
+// ---------------------------------------
+// START APP
+// ---------------------------------------
+
+window.onload = () => {
+
+    createHearts();
+
 };
-
-const pages = [...document.querySelectorAll(".page")];
-let currentPage = 0;
-let enteredCode = "";
-let popped = 0;
-let soundOn = false;
-let audioContext = null;
-
-function showPage(index) {
-  currentPage = Math.max(0, Math.min(index, pages.length - 1));
-  pages.forEach((page, i) => page.classList.toggle("active", i === currentPage));
-  document.getElementById("progress").style.width = `${((currentPage + 1) / pages.length) * 48}px`;
-  document.getElementById("playToggle").textContent = currentPage === pages.length - 1 ? "↻" : "▶";
-}
-function nextPage() { if (currentPage < pages.length - 1) showPage(currentPage + 1); }
-document.querySelectorAll("[data-next]").forEach(button => button.addEventListener("click", nextPage));
-document.getElementById("playToggle").addEventListener("click", () => {
-  if (currentPage === pages.length - 1) showPage(0); else nextPage();
-});
-document.getElementById("restartButton").addEventListener("click", () => showPage(0));
-
-// Generate a decorative QR-like pattern locally. It is artwork, not a scannable link.
-(function drawPattern(){
-  const canvas = document.getElementById("qrCanvas"), ctx = canvas.getContext("2d");
-  const n = 29, cell = canvas.width / n;
-  ctx.fillStyle = "#fff"; ctx.fillRect(0,0,canvas.width,canvas.height);
-  let seed = 81723;
-  const rand = () => { seed = (seed * 16807) % 2147483647; return seed / 2147483647; };
-  for(let y=0;y<n;y++) for(let x=0;x<n;x++) {
-    const inFinder = (x<8&&y<8)||(x>n-9&&y<8)||(x<8&&y>n-9);
-    if(inFinder){
-      const ox=x<8?0:x>n-9?n-8:0, oy=y<8?0:y>n-9?n-8:0;
-      const dx=x-ox,dy=y-oy;
-      if(dx===0||dx===6||dy===0||dy===6||(dx>=2&&dx<=4&&dy>=2&&dy<=4)){ctx.fillStyle="#fff";ctx.fillRect(x*cell,y*cell,cell,cell)}
-    } else if(rand()>.48){ctx.fillStyle="#fff";ctx.fillRect(x*cell,y*cell,cell,cell)}
-  }
-  ctx.fillStyle="#fff";
-  [[0,0],[n-7,0],[0,n-7]].forEach(([x,y])=>{ctx.fillRect(x*cell,y*cell,7*cell,7*cell);ctx.clearRect((x+1)*cell,(y+1)*cell,5*cell,5*cell);ctx.fillRect((x+2)*cell,(y+2)*cell,3*cell,3*cell)});
-})();
-
-// Passcode keypad
-const dots = [...document.querySelectorAll("#passDots i")];
-function updateDots(){dots.forEach((dot,i)=>dot.classList.toggle("filled",i<enteredCode.length))}
-document.getElementById("keypad").addEventListener("click", e => {
-  const btn=e.target.closest("button"); if(!btn)return;
-  if(btn.hasAttribute("data-clear")) enteredCode=enteredCode.slice(0,-1);
-  else if(enteredCode.length<4) enteredCode+=btn.textContent.trim();
-  updateDots();
-  if(enteredCode.length===4){
-    if(enteredCode===CONFIG.passcode){document.getElementById("passError").textContent="";setTimeout(()=>showPage(2),250)}
-    else {document.getElementById("passError").textContent="Incorrect passcode. Try again.";setTimeout(()=>{enteredCode="";updateDots()},700)}
-  }
-});
-
-// Balloon interaction
-document.querySelectorAll(".balloon").forEach(balloon=>balloon.addEventListener("click",()=>{
-  if(balloon.classList.contains("popped"))return;
-  balloon.classList.add("popped"); popped++;
-  document.getElementById("balloonCount").textContent=`${popped} / 4 popped`;
-  if(popped===4)document.getElementById("balloonNext").classList.remove("hidden");
-}));
-
-// Candle interaction
-document.getElementById("candleButton").addEventListener("click",()=>{
-  document.getElementById("flame").classList.add("out");
-  document.getElementById("candleHint").textContent="Wish made! ✨";
-  document.getElementById("candleNext").classList.remove("hidden");
-});
-
-// Envelope interaction
-document.getElementById("envelopeButton").addEventListener("click",()=>{
-  document.getElementById("envelopeButton").classList.add("open");
-  document.getElementById("letterNext").classList.remove("hidden");
-});
-
-// Gift interaction
-document.getElementById("giftButton").addEventListener("click",()=>{
-  document.getElementById("giftButton").classList.add("opened");
-  document.getElementById("giftHint").classList.remove("hidden");
-  document.getElementById("giftNext").classList.remove("hidden");
-});
-
-// Fullscreen and optional sound effects
-document.getElementById("fullscreenToggle").addEventListener("click",async()=>{
-  try{if(!document.fullscreenElement)await document.documentElement.requestFullscreen();else await document.exitFullscreen()}catch(err){console.info("Fullscreen is not available in this browser.",err)}
-});
-document.getElementById("soundToggle").addEventListener("click",()=>{
-  soundOn=!soundOn;
-  document.getElementById("soundToggle").textContent=soundOn?"♫":"♪";
-  if(soundOn)playTone(660,.12);
-});
-function playTone(freq,duration){
-  if(!soundOn)return;
-  try{
-    audioContext=audioContext||new(window.AudioContext||window.webkitAudioContext)();
-    const osc=audioContext.createOscillator(),gain=audioContext.createGain();
-    osc.frequency.value=freq;osc.type="sine";gain.gain.setValueAtTime(.05,audioContext.currentTime);
-    gain.gain.exponentialRampToValueAtTime(.001,audioContext.currentTime+duration);
-    osc.connect(gain);gain.connect(audioContext.destination);osc.start();osc.stop(audioContext.currentTime+duration);
-  }catch(e){/* sound is optional */}
-}
-document.querySelectorAll(".balloon").forEach((b,i)=>b.addEventListener("click",()=>playTone(440+i*70,.09)));
-showPage(0);
