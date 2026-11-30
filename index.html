@@ -1,15 +1,279 @@
-<section id="gift" style="display:none;">
-    
-    <div class="final-card">
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday ❤️</title>
 
-        <img src="assets/birthday-cat.png" class="final-img">
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial,sans-serif;
+}
 
-        <h1>Lots of love for you ❤️</h1>
+body{
+background:linear-gradient(180deg,#ffd6ea,#ffc0d9);
+min-height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+text-align:center;
+}
 
-        <p>Once Again, Happy Birthday Akka!</p>
+.page{
+display:none;
+flex-direction:column;
+align-items:center;
+padding:20px;
+}
 
-        <button onclick="location.reload()">↻ Replay</button>
+.page.active{
+display:flex;
+}
 
-    </div>
+img{
+max-width:250px;
+margin:20px;
+}
 
-</section>
+h1,h2{
+color:#d81b60;
+margin-bottom:15px;
+}
+
+button{
+background:#ff4081;
+color:white;
+border:none;
+padding:12px 25px;
+border-radius:30px;
+cursor:pointer;
+margin-top:15px;
+}
+
+input{
+padding:12px;
+border:none;
+border-radius:10px;
+width:200px;
+text-align:center;
+font-size:18px;
+}
+
+.balloons{
+display:flex;
+gap:15px;
+flex-wrap:wrap;
+justify-content:center;
+}
+
+.balloons img{
+width:90px;
+cursor:pointer;
+}
+
+.final-card{
+background:white;
+padding:25px;
+border-radius:20px;
+box-shadow:0 0 15px rgba(0,0,0,.2);
+}
+</style>
+
+</head>
+<body>
+
+<!-- PASSCODE -->
+<div class="page active" id="passcodePage">
+
+<h2>ENTER PASSCODE</h2>
+
+<img src="assets/heart-lock.png">
+
+<input type="password" id="code" maxlength="4">
+
+<button onclick="checkCode()">Unlock</button>
+
+</div>
+
+<!-- WELCOME -->
+<div class="page" id="welcomePage">
+
+<h1>Happy Birthday Akka ❤️</h1>
+
+<img src="assets/birthday-bear.jpg">
+
+<button onclick="showPage('balloonPage')">
+Start Surprise
+</button>
+
+</div>
+
+<!-- BALLOONS -->
+<div class="page" id="balloonPage">
+
+<h2>Pop All Balloons 🎈</h2>
+
+<div class="balloons">
+
+<img src="assets/balloon-blue.png" onclick="pop(this)">
+<img src="assets/balloon-green.png" onclick="pop(this)">
+<img src="assets/balloon-pink.png" onclick="pop(this)">
+<img src="assets/balloon-purple.png" onclick="pop(this)">
+
+</div>
+
+</div>
+
+<!-- CAKE -->
+<div class="page" id="cakePage">
+
+<h2>Tap Cake 🎂</h2>
+
+<img src="assets/cake-on.png"
+id="cake"
+onclick="blowCandle()">
+
+</div>
+
+<!-- BOUQUET -->
+<div class="page" id="bouquetPage">
+
+<h2>Rose Bouquet 🌹</h2>
+
+<img src="assets/rose-bouquet.png"
+onclick="showPage('letterPage')">
+
+</div>
+
+<!-- LETTER -->
+<div class="page" id="letterPage">
+
+<h2>My Message ❤️</h2>
+
+<img src="assets/envelope-closed.png"
+onclick="openLetter()"
+id="envelope">
+
+</div>
+
+<!-- GIFT -->
+<div class="page" id="giftPage">
+
+<h2>Open Gift 🎁</h2>
+
+<img src="assets/gift.png"
+onclick="showFinal()">
+
+</div>
+
+<!-- FINAL -->
+<div class="page" id="finalPage">
+
+<div class="final-card">
+
+<img src="assets/birthday-cat.png">
+
+<h1>Happy Birthday ❤️</h1>
+
+<p>
+Wishing you happiness, success,
+joy and lots of love.
+</p>
+
+<button onclick="location.reload()">
+Replay
+</button>
+
+</div>
+
+</div>
+
+<script>
+
+const PASSCODE="1234";
+
+let popped=0;
+
+function showPage(id){
+
+document.querySelectorAll('.page').forEach(p=>{
+p.classList.remove('active');
+});
+
+document.getElementById(id).classList.add('active');
+
+}
+
+function checkCode(){
+
+const code=document.getElementById("code").value;
+
+if(code===PASSCODE){
+
+showPage("welcomePage");
+
+}else{
+
+alert("Wrong Passcode");
+
+}
+
+}
+
+function pop(balloon){
+
+balloon.style.visibility="hidden";
+
+popped++;
+
+if(popped===4){
+
+setTimeout(()=>{
+
+showPage("cakePage");
+
+},500);
+
+}
+
+}
+
+function blowCandle(){
+
+document.getElementById("cake").src=
+"assets/cake-off.png";
+
+setTimeout(()=>{
+
+showPage("bouquetPage");
+
+},1000);
+
+}
+
+function openLetter(){
+
+document.getElementById("envelope").src=
+"assets/envelope-open.png";
+
+setTimeout(()=>{
+
+showPage("giftPage");
+
+},1000);
+
+}
+
+function showFinal(){
+
+showPage("finalPage");
+
+}
+
+</script>
+
+</body>
+</html>
