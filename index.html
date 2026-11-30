@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Birthday Surprise</title>
+
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="phone">
+
+    <!-- Top Buttons -->
+    <div class="top-buttons">
+        <button class="circle-btn">🔊</button>
+        <button class="circle-btn">⛶</button>
+    </div>
+
+    <!-- Main Content -->
+    <div class="center-content">
+
+        <div class="heart-card" onclick="openCountdown()">
+
+            <h3>Santosh</h3>
+
+            <img
+                src="assets/heart-lock.png"
+                alt="Heart Lock"
+                class="heart-lock">
+
+        </div>
+
+        <p class="tap-text">
+            Tap to open
+        </p>
+
+    </div>
+
+    <!-- Music Button -->
+    <button id="musicBtn" class="play-btn">
+        ▶
+    </button>
+
+</div>
+
+<audio id="birthdayMusic" loop>
+    <source src="assets/birthday-song.mp3" type="audio/mpeg">
+</audio>
+
+<script src="script.js"></script>
+
+</body>
+</html>
